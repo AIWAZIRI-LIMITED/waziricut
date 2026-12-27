@@ -1,0 +1,16 @@
+[project]
+name = "waziricut"
+version = "0.1.0"
+description = "Prototype: talking-head recording in, captioned vertical video out."
+requires-python = ">=3.10"
+dependencies = ["sherpa-onnx>=1.12", "numpy"]
+
+[project.scripts]
+waziricut = "waziricut.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["waziricut"]
