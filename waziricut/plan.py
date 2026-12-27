@@ -61,9 +61,14 @@ def text_of(phrase):
     return " ".join(w["text"] for w in phrase["words"])
 
 
+def spoken(word):
+    """What the speech model heard, even after the caption text was corrected."""
+    return norm(word.get("heard", word["text"]))
+
+
 def segments(phrase_list, duration, pad=0.12, max_pause=0.45):
     """Turn kept words into source time ranges, dropping fillers and long pauses."""
-    every = [(w, p["keep"] and norm(w["text"]) not in FILLERS) for p in phrase_list for w in p["words"]]
+    every = [(w, p["keep"] and spoken(w) not in FILLERS) for p in phrase_list for w in p["words"]]
     segs, previous_kept = [], False
     for i, (w, keep) in enumerate(every):
         if not keep:

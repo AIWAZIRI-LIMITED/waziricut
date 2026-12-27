@@ -13,7 +13,18 @@ pip install -e .
 ./scripts/get-model.sh
 ```
 
-## Use
+## Use in the browser
+
+```bash
+waziricut ui
+```
+
+This opens `http://127.0.0.1:8765`. Add a recording, untick lines to cut them, fix caption
+words, pick a style, then press "Update video" and download it. Projects are kept in
+`~/WaziriCut`. Only this computer can reach the page, and it has no sign-in, so do not
+expose the port to a network.
+
+## Use from the command line
 
 ```bash
 waziricut edit lesson.mp4 -o lesson-edit          # --template clean|bold|boxed, --fit crop|blur
@@ -35,11 +46,23 @@ attempts at a line that is then repeated. These are rules, not AI judgement. Rea
 
 - English only. The speech model has no Hausa.
 - `--fit crop` keeps the centre of a landscape picture. It does not follow the speaker.
-- Captions cannot be corrected yet, except by editing word text in `cut.json`.
+- On screen you can correct words, but not add or remove them.
+- Some browsers cannot play the original recording (for example iPhone HEVC files).
+  Editing and the finished video still work.
 - Linux tested. Windows and macOS untried.
+
+## Working on the screen
+
+The React source is in `ui/`. The built files in `waziricut/web/` are committed, so users
+do not need Node. After changing the source:
+
+```bash
+cd ui && npm ci && npm run build
+```
 
 ## Tests
 
 ```bash
+pip install -e ".[test]"
 python -m unittest discover -s tests
 ```

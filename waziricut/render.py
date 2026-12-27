@@ -54,7 +54,7 @@ def _stamp(t):
 
 
 def _clean(text):
-    return text.replace("\\", "").replace("{", "(").replace("}", ")")
+    return " ".join(text.split()).replace("\\", "").replace("{", "(").replace("}", ")")
 
 
 def ass(words, template):
@@ -73,7 +73,7 @@ Style: C,DejaVu Sans,{t['size']},{t['text']},{t['text']},{t['outline']},&H000000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
-    groups = caption_groups(words)
+    groups = caption_groups([w for w in words if w["text"].strip()])
     for gi, g in enumerate(groups):
         following = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else g[-1]["end"] + 0.3
         for i, w in enumerate(g):

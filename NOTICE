@@ -2,3 +2,5 @@ Speech model: NVIDIA Parakeet TDT 0.6B v2 (CC-BY-4.0; credit NVIDIA if you distr
 in the ONNX conversion published by k2-fsa/sherpa-onnx.
 Runtime: sherpa-onnx (Apache-2.0), NumPy (BSD), FFmpeg (LGPL/GPL; builds with libx264 are GPL).
 Font: DejaVu Sans.
+Web screen: React and ReactDOM (MIT, Copyright (c) Meta Platforms, Inc. and affiliates), bundled in waziricut/web.
+Server: FastAPI (MIT), Uvicorn (BSD), python-multipart (Apache-2.0).
